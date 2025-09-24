@@ -1,0 +1,83 @@
+import { useState } from "react";
+import { Toaster } from "sonner";
+
+export default function App() {
+  return (
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-blue-100 to-green-100">
+      <header className="sticky top-0 z-10 bg-white/80 backdrop-blur-sm h-16 flex justify-center items-center border-b shadow-sm px-4">
+        <h2 className="text-xl font-semibold text-gray-800">🐕 موقع الكلب المرحب</h2>
+      </header>
+      <main className="flex-1 flex items-center justify-center p-8">
+        <div className="w-full max-w-2xl mx-auto">
+          <Content />
+        </div>
+      </main>
+      <Toaster />
+    </div>
+  );
+}
+
+function Content() {
+  const [isBarking, setIsBarking] = useState(false);
+
+  const handleDogClick = () => {
+    setIsBarking(true);
+    setTimeout(() => setIsBarking(false), 2000);
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-8">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-gray-800 mb-4" dir="rtl">
+          🐕 مرحبا زوهير! 🐕
+        </h1>
+        <p className="text-xl text-gray-600" dir="rtl">
+          أهلاً وسهلاً بك في موقع الكلب المرحب!
+        </p>
+      </div>
+
+      <div className="flex flex-col items-center gap-6">
+        {/* الكلب */}
+        <div 
+          className={`relative cursor-pointer transition-transform duration-300 ${
+            isBarking ? 'animate-bounce' : 'hover:scale-110'
+          }`}
+          onClick={handleDogClick}
+        >
+          <div className="text-9xl">🐕</div>
+          
+          {/* فقاعة الكلام */}
+          {isBarking && (
+            <div className="absolute -top-20 left-1/2 transform -translate-x-1/2 bg-white rounded-lg p-4 shadow-lg border-2 border-gray-300 animate-pulse">
+              <div className="text-2xl font-bold text-gray-800" dir="rtl">
+                مرحبا زوهير! 🎉
+              </div>
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full">
+                <div className="w-0 h-0 border-l-4 border-r-4 border-t-8 border-l-transparent border-r-transparent border-t-white"></div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="text-center">
+          <p className="text-lg text-gray-600 mb-4" dir="rtl">
+            اضغط على الكلب ليحييك! 👆
+          </p>
+          
+          <div className="bg-white rounded-lg p-6 shadow-md border">
+            <h3 className="text-xl font-semibold mb-3 text-gray-800" dir="rtl">
+              🐾 معلومات عن الكلب المرحب
+            </h3>
+            <ul className="text-right space-y-2 text-gray-600" dir="rtl">
+              <li>• الاسم: بادي الكلب المرحب</li>
+              <li>• العمر: 3 سنوات</li>
+              <li>• الهواية المفضلة: الترحيب بزوهير</li>
+              <li>• الطعام المفضل: البسكويت 🍪</li>
+              <li>• المهارة الخاصة: قول مرحبا بحماس</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
